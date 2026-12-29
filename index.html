@@ -127,6 +127,12 @@ button:hover{filter:brightness(1.12)}
 <input id="ulang" type="password" placeholder="Ulangi kata sandi">
 <button id="ok" class="lebar">Buka / kunci</button>
 </div>
+<div id="bagianTugas">
+<h2>Checklist tugas</h2>
+<div id="tugas"></div>
+<input id="tugasBaru" placeholder="Tambah tugas" aria-label="Tambah tugas">
+<button id="tambah" class="lebar">+ Tugas</button>
+</div>
 <textarea id="teks" placeholder="Tulis catatan di sini…" aria-label="Isi catatan"></textarea>
 <small id="hitung"></small>
 <div id="ekstra">
@@ -137,10 +143,6 @@ button:hover{filter:brightness(1.12)}
 <input id="urlLink" type="url" placeholder="https://contoh.com">
 <button id="tambahLink" class="lebar">🔗 Tambahkan link</button>
 <div id="lampiran"></div>
-<h2>Checklist tugas</h2>
-<div id="tugas"></div>
-<input id="tugasBaru" placeholder="Tambah tugas" aria-label="Tambah tugas">
-<button id="tambah" class="lebar">+ Tugas</button>
 <h2>Lampiran (maks. 5 MB)</h2>
 <input id="berkas" type="file" multiple>
 </div>
@@ -228,7 +230,7 @@ function ubah(){
 }
 const el=(tag,p)=>Object.assign(document.createElement(tag),p);
 function ekstra(){
-  $('ekstra').hidden=!B;
+  $('ekstra').hidden=$('bagianTugas').hidden=!B;
   $('tugas').replaceChildren(...(B?B.tugas:[]).map((t,i)=>{
     const d=el('div',{className:'baris'});
     d.append(

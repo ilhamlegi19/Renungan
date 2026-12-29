@@ -143,7 +143,7 @@ button:hover{filter:brightness(1.12)}
 <input id="urlLink" type="url" placeholder="https://contoh.com">
 <button id="tambahLink" class="lebar">🔗 Tambahkan link</button>
 <div id="lampiran"></div>
-<h2>Lampiran (maks. 5 MB)</h2>
+<h2>Lampiran (maks. 25 MB)</h2>
 <input id="berkas" type="file" multiple>
 </div>
 <div class="baris dua"><button id="kunci">Kunci</button><button id="lepas">Lepas kunci</button></div>
@@ -301,7 +301,7 @@ $('tugasBaru').onkeydown=e=>{if(e.key==='Enter')$('tambah').click()};
 $('berkas').onchange=async()=>{
   const n=aktif, isi=B, files=[...$('berkas').files];$('berkas').value='';
   for(const f of files){
-    if(f.size>5e6){status(f.name+' lebih dari 5 MB');continue}
+    if(f.size>25e6){status(f.name+' lebih dari 25 MB');continue}
     const data=await new Promise((ok,no)=>{const x=new FileReader();x.onload=()=>ok(x.result);x.onerror=no;x.readAsDataURL(f)});
     if(aktif!==n||B!==isi)return status('Catatan berganti, lampiran dibatalkan');
     isi.lampiran.push({nama:f.name,data});ubah();ekstra();
